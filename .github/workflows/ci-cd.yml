@@ -21,23 +21,22 @@ jobs:
         with:
           node-version: 20
           cache: npm
-          cache-dependency-path: package-locks.json
+          cache-dependency-path: package-lock.json
 
       - name: Install dependencies
         run: npm ci
 
       - name: Run lint
-        run: npm run lint:ci
+        run: npm run lint
 
       - name: Run tests
-        working-directory: test
         run: npm run test:ci
 
       - name: Build
         run: npm run build
 
       - name: Smoke check build output
-        run: node dist/main.js
+        run: node dist/index.js
 
       - name: Upload artifact
         if: success()
@@ -68,7 +67,7 @@ jobs:
           path: artifact
 
       - name: Deploy
-        run: bash scripts/deploy.sh artifacts deploy/staging
+        run: bash scripts/deploy.sh artifact deploy/staging
 
       - name: Show deployed files
         run: ls -la deploy/staging
